@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#49372d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Drip計算">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Drip Recipe</title>
+<style>
+:root{--ink:#302820;--muted:#776c63;--paper:#f7f4ef;--card:#fff;--accent:#6b4937;--line:#e7dfd6;--input:#fff8e8;--green:#eaf3e9;--red:#a33c32}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto}.top{padding:22px 4px 12px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}.top h1{font-size:25px;margin:5px 0 3px}.top p{font-size:13px;color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;margin:12px 0}.tab{flex:1;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:12px;font-size:15px;font-weight:700}.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #3b2a1a08}
+.card h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input{width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--input);font-size:17px;color:var(--ink);font-weight:650}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:var(--green);border-radius:12px;padding:11px}.metric small{display:block;font-size:11px;color:var(--muted)}.metric strong{font-size:20px;display:block;margin-top:3px}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:9px 0 0}
+.steps{display:flex;flex-direction:column;gap:9px}.step{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}.stephead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.stephead b{font-size:13px}.remove{border:0;background:#f6eeea;color:var(--red);border-radius:8px;padding:5px 9px;font-size:12px}.stepfields{display:grid;grid-template-columns:1.05fr .85fr .9fr;gap:7px}.stepfields label{font-size:10px;color:var(--muted);display:block;margin-bottom:4px}.stepfields input,.stepfields select{width:100%;min-width:0;padding:9px 6px;border:1px solid var(--line);border-radius:8px;background:var(--input);font-size:14px;color:var(--ink)}
+.result{margin-top:8px;padding:9px;background:#f4f1ec;border-radius:9px;font-size:12px;line-height:1.65}.result b{font-size:14px}
+button{cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:11px;padding:12px 14px;font-size:14px;font-weight:700}.primary{background:var(--accent);color:white}.secondary{background:#eee7df;color:var(--ink)}
+.notice{font-size:12px;line-height:1.65;color:var(--muted)}.status{font-size:11px;color:#52724f;min-height:16px;margin-top:8px}
+@media(max-width:390px){.stepfields{grid-template-columns:1fr 1fr}.stepfields .time{grid-column:1/-1}.field input{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="eyebrow">PERSONAL COFFEE TOOL</div><h1>Drip Recipe</h1><p>注湯・スケール表示・経過時間をまとめて管理</p></header>
+<div class="tabs">
+<button class="tab active" id="hotTab" type="button">HOT</button>
+<button class="tab" id="iceTab" type="button">ICE</button>
+</div>
+<section class="card">
+<h2>レシピの基本設定</h2>
+<div class="grid">
+<div class="field"><label>ドリッパー重量 (g)</label><input id="dripper" type="number" inputmode="decimal" step="0.1"></div>
+<div class="field"><label>コーヒー粉量 (g)</label><input id="dose" type="number" inputmode="decimal" step="0.1"></div>
+<div class="field"><label>総注湯量 (g)</label><input id="water" type="number" inputmode="decimal" step="0.1"></div>
+<div class="field"><label>目標抽出量 (g)</label><input id="beverage" type="number" inputmode="decimal" step="0.1"></div>
+</div>
+<p class="hint">計量手順：サーバーだけを載せて0g → ドリッパー＋粉を載せる → 注湯。抽出中の表示目標には「ドリッパー＋粉＋累計注湯量」を表示します。</p>
+</section>
+<section class="card">
+<h2>自動計算</h2>
+<div class="summary">
+<div class="metric"><small>注湯開始時の表示</small><strong id="startReading">—</strong></div>
+<div class="metric"><small>最終注湯後の表示</small><strong id="finalReading">—</strong></div>
+<div class="metric"><small>注湯量の合計</small><strong id="sumWater">—</strong></div>
+<div class="metric"><small>ドリッパーを外した後の目標</small><strong id="targetAfter">—</strong></div>
+</div>
+<p id="check" class="hint"></p>
+</section>
+<section class="card">
+<h2>注湯・蒸らし工程</h2>
+<div id="steps" class="steps"></div>
+<div class="actions" style="margin-top:12px">
+<button class="secondary" id="addPour" type="button">＋ 注湯を追加</button>
+<button class="secondary" id="addRest" type="button">＋ 蒸らし・待ち時間を追加</button>
+</div>
+<p class="hint">経過時間はストップウォッチ開始からの累計秒数。例：30秒、60秒、90秒。前工程からの間隔も自動表示します。注湯量は「その回に追加する量」です。</p>
+</section>
+<section class="card">
+<h2>使い方メモ</h2>
+<p class="notice">各工程のスケール表示は、サーバーを0gにした状態での目標値です。最後にドリッパーを持ち上げた後は、サーバー内の抽出液量が表示されるので、目標抽出量と照合してください。抽出液のgとccは厳密には同じではありません。</p>
+<div class="actions"><button class="secondary" id="reset" type="button">このレシピを初期値に戻す</button></div>
+<div class="status" id="status">この端末に自動保存されます。</div>
+</section>
+</main>
+<script>
+const defaults={
+ hot:{dripper:75.4,dose:15,water:225,beverage:180,steps:[
+  {type:"pour",amount:30,time:"",name:"1投目"},
+  {type:"rest",amount:"",time:"",name:"蒸らし"},
+  {type:"pour",amount:95,time:"",name:"2投目"},
+  {type:"rest",amount:"",time:"",name:"蒸らし"},
+  {type:"pour",amount:100,time:"",name:"3投目"},
+  {type:"finish",amount:"",time:"",name:"抽出終了"}]},
+ ice:{dripper:75.4,dose:20,water:150,beverage:110,steps:[
+  {type:"pour",amount:"",time:"",name:"1投目"},
+  {type:"rest",amount:"",time:"",name:"蒸らし"},
+  {type:"pour",amount:"",time:"",name:"2投目"},
+  {type:"rest",amount:"",time:"",name:"蒸らし"},
+  {type:"pour",amount:"",time:"",name:"3投目"},
+  {type:"finish",amount:"",time:"",name:"抽出終了"}]}
+};
+let current="hot", data=load();
+function load(){try{return JSON.parse(localStorage.getItem("dripRecipeData"))||structuredClone(defaults)}catch(e){return JSON.parse(JSON.stringify(defaults))}}
+function save(){localStorage.setItem("dripRecipeData",JSON.stringify(data));document.getElementById("status").textContent="保存しました ✓";}
+function n(v){let x=Number(v);return Number.isFinite(x)?x:0}
+function fmt(v){return Number.isFinite(v)?(Math.round(v*10)/10).toString()+"g":"—"}
+function selectTab(which){current=which;document.getElementById("hotTab").classList.toggle("active",which==="hot");document.getElementById("iceTab").classList.toggle("active",which==="ice");render()}
+document.getElementById("hotTab").onclick=()=>selectTab("hot");
+document.getElementById("iceTab").onclick=()=>selectTab("ice");
+const ids=["dripper","dose","water","beverage"];
+function render(){
+ const r=data[current];ids.forEach(id=>document.getElementById(id).value=r[id]??"");
+ renderSteps();calc();
+}
+ids.forEach(id=>document.getElementById(id).addEventListener("input",e=>{data[current][id]=e.target.value;save();calc()}));
+function renderSteps(){
+ const host=document.getElementById("steps");host.innerHTML="";
+ data[current].steps.forEach((s,i)=>{
+  const div=document.createElement("div");div.className="step";
+  const label=s.name||({pour:"注湯",rest:"蒸らし",finish:"抽出終了"}[s.type]);
+  div.innerHTML=`<div class="stephead"><b>${i+1}. ${label}</b><button class="remove" type="button">削除</button></div>
+   <div class="stepfields">
+    <div><label>工程</label><select class="type"><option value="pour">注湯</option><option value="rest">蒸らし</option><option value="finish">抽出終了</option></select></div>
+    <div><label>今回注ぐ量 (g)</label><input class="amount" type="number" inputmode="decimal" step="0.1" placeholder="—"></div>
+    <div class="time"><label>開始からの経過 (秒)</label><input class="timeval" type="number" inputmode="numeric" step="1" placeholder="例 30"></div>
+   </div><div class="result"></div>`;
+  const type=div.querySelector(".type"),amount=div.querySelector(".amount"),time=div.querySelector(".timeval");
+  type.value=s.type;amount.value=s.amount??"";time.value=s.time??"";
+  amount.disabled=s.type!=="pour";
+  type.onchange=()=>{s.type=type.value;s.name=type.value==="pour"?"注湯":type.value==="rest"?"蒸らし":"抽出終了";if(type.value!=="pour")s.amount="";save();renderSteps();calc()};
+  amount.oninput=()=>{s.amount=amount.value;save();calc()};
+  time.oninput=()=>{s.time=time.value;save();calc()};
+  div.querySelector(".remove").onclick=()=>{data[current].steps.splice(i,1);save();renderSteps();calc()};
+  host.appendChild(div);
+ });
+}
+function calc(){
+ const r=data[current],base=n(r.dripper)+n(r.dose);let total=0,lastTime=null;
+ document.getElementById("startReading").textContent=fmt(base);
+ const cards=[...document.querySelectorAll(".step")];
+ data[current].steps.forEach((s,i)=>{
+  if(s.type==="pour"&&s.amount!=="")total+=n(s.amount);
+  const reading=base+total;
+  let timeText="経過時間未入力";
+  if(s.time!==""&&s.time!=null){let t=n(s.time);timeText=`経過 ${t}秒`;if(lastTime!==null)timeText+=` ／ 前工程から ${t-lastTime}秒`;lastTime=t}
+  let desc="";
+  if(s.type==="pour")desc=`累計注湯 ${fmt(total)} ／ スケール目標 <b>${fmt(reading)}</b>`;
+  else if(s.type==="rest")desc=`蒸らし・待ち時間 ／ 累計注湯 ${fmt(total)} ／ スケール目標 ${fmt(reading)}`;
+  else desc=`ドリッパーを外した後の目標抽出量 <b>${fmt(n(r.beverage))}</b>`;
+  if(cards[i])cards[i].querySelector(".result").innerHTML=`${desc}<br>${timeText}`;
+ });
+ document.getElementById("sumWater").textContent=fmt(total);
+ document.getElementById("finalReading").textContent=fmt(base+total);
+ document.getElementById("targetAfter").textContent=fmt(n(r.beverage));
+ const diff=total-n(r.water);
+ document.getElementById("check").textContent=(Math.abs(diff)<0.01)?"注湯量の合計：設定した総注湯量と一致しています。":`注湯量の合計と総注湯量に ${fmt(Math.abs(diff))} の差があります。${diff>0?"注ぎすぎです。":"注湯量の入力を確認してください。"}`;
+}
+document.getElementById("addPour").onclick=()=>{data[current].steps.push({type:"pour",amount:"",time:"",name:"注湯"});save();renderSteps();calc()};
+document.getElementById("addRest").onclick=()=>{data[current].steps.push({type:"rest",amount:"",time:"",name:"蒸らし"});save();renderSteps();calc()};
+document.getElementById("reset").onclick=()=>{if(confirm("このレシピを初期値に戻しますか？")){data[current]=JSON.parse(JSON.stringify(defaults[current]));save();render()}};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+render();
+</script>
+</body></html>
