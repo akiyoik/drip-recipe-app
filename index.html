@@ -14,24 +14,43 @@
 :root{--ink:#302820;--muted:#776c63;--paper:#f7f4ef;--card:#fff;--accent:#6b4937;--line:#e7dfd6;--input:#fff8e8;--green:#eaf3e9;--red:#a33c32}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
 main{max-width:720px;margin:0 auto}.top{padding:22px 4px 12px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}.top h1{font-size:25px;margin:5px 0 3px}.top p{font-size:13px;color:var(--muted);margin:0}
-.tabs{display:flex;gap:8px;margin:12px 0}.tab{flex:1;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:12px;font-size:15px;font-weight:700}.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs{display:flex;gap:8px;margin:12px 0}.tab{flex:1;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:12px;font-size:14px;font-weight:700}.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #3b2a1a08}
-.card h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input{width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--input);font-size:17px;color:var(--ink);font-weight:650}
+.card h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select{width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--input);font-size:16px;color:var(--ink);font-weight:650}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toolbar select{grid-column:1/-1;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--input);font-size:16px;color:var(--ink)}
 .summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:var(--green);border-radius:12px;padding:11px}.metric small{display:block;font-size:11px;color:var(--muted)}.metric strong{font-size:20px;display:block;margin-top:3px}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:9px 0 0}
 .steps{display:flex;flex-direction:column;gap:9px}.step{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}.stephead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.stephead b{font-size:13px}.remove{border:0;background:#f6eeea;color:var(--red);border-radius:8px;padding:5px 9px;font-size:12px}.stepfields{display:grid;grid-template-columns:1.05fr .85fr .9fr;gap:7px}.stepfields label{font-size:10px;color:var(--muted);display:block;margin-bottom:4px}.stepfields input,.stepfields select{width:100%;min-width:0;padding:9px 6px;border:1px solid var(--line);border-radius:8px;background:var(--input);font-size:14px;color:var(--ink)}
 .result{margin-top:8px;padding:9px;background:#f4f1ec;border-radius:9px;font-size:12px;line-height:1.65}.result b{font-size:14px}
-button{cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:11px;padding:12px 14px;font-size:14px;font-weight:700}.primary{background:var(--accent);color:white}.secondary{background:#eee7df;color:var(--ink)}
-.notice{font-size:12px;line-height:1.65;color:var(--muted)}.status{font-size:11px;color:#52724f;min-height:16px;margin-top:8px}
-@media(max-width:390px){.stepfields{grid-template-columns:1fr 1fr}.stepfields .time{grid-column:1/-1}.field input{font-size:16px}}
+button{cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary,.secondary,.danger{border:0;border-radius:11px;padding:12px 13px;font-size:13px;font-weight:700}.primary{background:var(--accent);color:white}.secondary{background:#eee7df;color:var(--ink)}.danger{background:#f7e9e6;color:var(--red)}
+.notice{font-size:12px;line-height:1.65;color:var(--muted)}.status{font-size:11px;color:#52724f;min-height:16px;margin-top:8px}.success-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}.success-item h3{font-size:15px;margin:0 0 5px}.success-item p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px;background:#fff;border:1px dashed var(--line);border-radius:12px}
+@media(max-width:390px){.stepfields{grid-template-columns:1fr 1fr}.stepfields .time{grid-column:1/-1}.toolbar{grid-template-columns:1fr}.toolbar select{grid-column:auto}}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><div class="eyebrow">PERSONAL COFFEE TOOL</div><h1>Drip Recipe</h1><p>注湯・スケール表示・経過時間をまとめて管理</p></header>
+<header class="top"><div class="eyebrow">PERSONAL COFFEE TOOL</div><h1>Drip Recipe</h1><p>基本レシピと成功した抽出を分けて保存</p></header>
 <div class="tabs">
-<button class="tab active" id="hotTab" type="button">HOT</button>
-<button class="tab" id="iceTab" type="button">ICE</button>
+<button class="tab active" id="basicTab" type="button">基本レシピ</button>
+<button class="tab" id="successTab" type="button">成功レシピ ★</button>
 </div>
+
+<div id="basicView">
+<section class="card">
+<h2>基本レシピを選択</h2>
+<div class="toolbar">
+<select id="recipeSelect" aria-label="基本レシピ"></select>
+<button class="secondary" id="newRecipe" type="button">＋ 新規作成</button>
+<button class="secondary" id="duplicateRecipe" type="button">複製</button>
+<button class="danger" id="deleteRecipe" type="button">削除</button>
+</div>
+<p class="hint">ドリッパーや抽出方法ごとに、レシピを複数登録できます。</p>
+</section>
+
+<section class="card">
+<h2>レシピ名</h2>
+<div class="field"><input id="recipeName" type="text" maxlength="50" placeholder="例：HOT｜円すいドリッパー"></div>
+</section>
+
 <section class="card">
 <h2>レシピの基本設定</h2>
 <div class="grid">
@@ -42,6 +61,7 @@ button{cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary,.sec
 </div>
 <p class="hint">計量手順：サーバーだけを載せて0g → ドリッパー＋粉を載せる → 注湯。抽出中の表示目標には「ドリッパー＋粉＋累計注湯量」を表示します。</p>
 </section>
+
 <section class="card">
 <h2>自動計算</h2>
 <div class="summary">
@@ -52,6 +72,7 @@ button{cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary,.sec
 </div>
 <p id="check" class="hint"></p>
 </section>
+
 <section class="card">
 <h2>注湯・蒸らし工程</h2>
 <div id="steps" class="steps"></div>
@@ -59,91 +80,145 @@ button{cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary,.sec
 <button class="secondary" id="addPour" type="button">＋ 注湯を追加</button>
 <button class="secondary" id="addRest" type="button">＋ 蒸らし・待ち時間を追加</button>
 </div>
-<p class="hint">経過時間はストップウォッチ開始からの累計秒数。例：30秒、60秒、90秒。前工程からの間隔も自動表示します。注湯量は「その回に追加する量」です。</p>
+<p class="hint">経過時間はストップウォッチ開始からの累計秒数で入力。表示は自動で「分:秒」に変換します。注湯量はその回に追加する量です。</p>
 </section>
+
+<section class="card">
+<h2>成功レシピとして保存</h2>
+<p class="notice">今の基本レシピを変更せず、その時点の数値・工程を成功レシピとして別に保存します。</p>
+<div class="actions"><button class="primary" id="saveSuccess" type="button">★ この内容を成功レシピに保存</button></div>
+</section>
+
 <section class="card">
 <h2>使い方メモ</h2>
 <p class="notice">各工程のスケール表示は、サーバーを0gにした状態での目標値です。最後にドリッパーを持ち上げた後は、サーバー内の抽出液量が表示されるので、目標抽出量と照合してください。抽出液のgとccは厳密には同じではありません。</p>
 <div class="actions"><button class="secondary" id="reset" type="button">このレシピを初期値に戻す</button></div>
 <div class="status" id="status">この端末に自動保存されます。</div>
 </section>
+</div>
+
+<div id="successView" hidden>
+<section class="card">
+<h2>成功レシピ一覧</h2>
+<select id="successSelect" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--input);font-size:15px"></select>
+<div class="actions" style="margin-top:10px">
+<button class="secondary" id="copySuccess" type="button">この成功レシピを基本レシピに複製</button>
+<button class="danger" id="deleteSuccess" type="button">削除</button>
+</div>
+<p class="hint">成功した時点の内容を保存した記録です。基本レシピを編集しても、ここに保存した内容は変わりません。</p>
+</section>
+<section class="card" id="successDetail">
+<h2>保存内容</h2>
+<div id="successContent"></div>
+</section>
+</div>
 </main>
+
 <script>
 const defaults={
- hot:{dripper:75.4,dose:15,water:225,beverage:180,steps:[
-  {type:"pour",amount:30,time:"",name:"1投目"},
-  {type:"rest",amount:"",time:"",name:"蒸らし"},
-  {type:"pour",amount:95,time:"",name:"2投目"},
-  {type:"rest",amount:"",time:"",name:"蒸らし"},
-  {type:"pour",amount:100,time:"",name:"3投目"},
-  {type:"finish",amount:"",time:"",name:"抽出終了"}]},
- ice:{dripper:75.4,dose:20,water:150,beverage:110,steps:[
-  {type:"pour",amount:"",time:"",name:"1投目"},
-  {type:"rest",amount:"",time:"",name:"蒸らし"},
-  {type:"pour",amount:"",time:"",name:"2投目"},
-  {type:"rest",amount:"",time:"",name:"蒸らし"},
-  {type:"pour",amount:"",time:"",name:"3投目"},
-  {type:"finish",amount:"",time:"",name:"抽出終了"}]}
+ hot:{name:"HOT｜標準ドリッパー",dripper:75.4,dose:15,water:225,beverage:180,steps:[
+  {type:"pour",amount:30,time:"",name:"1投目"},{type:"rest",amount:"",time:"",name:"蒸らし"},
+  {type:"pour",amount:95,time:"",name:"2投目"},{type:"rest",amount:"",time:"",name:"蒸らし"},
+  {type:"pour",amount:100,time:"",name:"3投目"},{type:"finish",amount:"",time:"",name:"抽出終了"}]},
+ ice:{name:"ICE｜標準ドリッパー",dripper:75.4,dose:20,water:150,beverage:110,steps:[
+  {type:"pour",amount:"",time:"",name:"1投目"},{type:"rest",amount:"",time:"",name:"蒸らし"},
+  {type:"pour",amount:"",time:"",name:"2投目"},{type:"rest",amount:"",time:"",name:"蒸らし"},
+  {type:"pour",amount:"",time:"",name:"3投目"},{type:"finish",amount:"",time:"",name:"抽出終了"}]}
 };
-let current="hot", data=load();
-function load(){try{return JSON.parse(localStorage.getItem("dripRecipeData"))||structuredClone(defaults)}catch(e){return JSON.parse(JSON.stringify(defaults))}}
-function save(){localStorage.setItem("dripRecipeData",JSON.stringify(data));document.getElementById("status").textContent="保存しました ✓";}
-function n(v){let x=Number(v);return Number.isFinite(x)?x:0}
+const clone=o=>JSON.parse(JSON.stringify(o));
+function uid(){return "r"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function loadState(){
+ try{
+  const v=JSON.parse(localStorage.getItem("dripRecipeManagerV2"));
+  if(v&&Array.isArray(v.recipes))return v;
+ }catch(e){}
+ let old=null;try{old=JSON.parse(localStorage.getItem("dripRecipeData"))}catch(e){}
+ const recipes=[];
+ for(const k of ["hot","ice"]){const r=old&&old[k]?old[k]:defaults[k];recipes.push({id:k,...clone(r),name:r.name||defaults[k].name})}
+ return {recipes,success:[],currentId:"hot",currentSuccessId:null};
+}
+let state=loadState(), view="basic";
+const el=id=>document.getElementById(id);
+function currentRecipe(){return state.recipes.find(r=>r.id===state.currentId)||state.recipes[0]}
+function persist(msg="保存しました ✓"){localStorage.setItem("dripRecipeManagerV2",JSON.stringify(state));el("status").textContent=msg}
+function n(v){const x=Number(v);return Number.isFinite(x)?x:0}
 function fmt(v){return Number.isFinite(v)?(Math.round(v*10)/10).toString()+"g":"—"}
-function selectTab(which){current=which;document.getElementById("hotTab").classList.toggle("active",which==="hot");document.getElementById("iceTab").classList.toggle("active",which==="ice");render()}
-document.getElementById("hotTab").onclick=()=>selectTab("hot");
-document.getElementById("iceTab").onclick=()=>selectTab("ice");
-const ids=["dripper","dose","water","beverage"];
+function timeFmt(v){const t=Math.max(0,Math.round(n(v)));const m=Math.floor(t/60),s=t%60;return m+":"+String(s).padStart(2,"0")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function switchView(v){view=v;el("basicView").hidden=v!=="basic";el("successView").hidden=v!=="success";el("basicTab").classList.toggle("active",v==="basic");el("successTab").classList.toggle("active",v==="success");if(v==="success")renderSuccess()}
+el("basicTab").onclick=()=>switchView("basic");el("successTab").onclick=()=>switchView("success");
+function renderRecipeList(){
+ const sel=el("recipeSelect");sel.innerHTML="";
+ state.recipes.forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=r.name||"名称未設定";sel.appendChild(o)});
+ sel.value=state.currentId;
+}
 function render(){
- const r=data[current];ids.forEach(id=>document.getElementById(id).value=r[id]??"");
+ const r=currentRecipe();if(!r)return;
+ renderRecipeList();el("recipeName").value=r.name||"";
+ ["dripper","dose","water","beverage"].forEach(id=>el(id).value=r[id]??"");
  renderSteps();calc();
 }
-ids.forEach(id=>document.getElementById(id).addEventListener("input",e=>{data[current][id]=e.target.value;save();calc()}));
+el("recipeSelect").onchange=e=>{state.currentId=e.target.value;persist();render()};
+el("recipeName").oninput=e=>{currentRecipe().name=e.target.value;renderRecipeList();el("recipeSelect").value=state.currentId;persist()};
+["dripper","dose","water","beverage"].forEach(id=>el(id).addEventListener("input",e=>{currentRecipe()[id]=e.target.value;persist();calc()}));
 function renderSteps(){
- const host=document.getElementById("steps");host.innerHTML="";
- data[current].steps.forEach((s,i)=>{
+ const host=el("steps");host.innerHTML="";
+ currentRecipe().steps.forEach((s,i)=>{
   const div=document.createElement("div");div.className="step";
   const label=s.name||({pour:"注湯",rest:"蒸らし",finish:"抽出終了"}[s.type]);
-  div.innerHTML=`<div class="stephead"><b>${i+1}. ${label}</b><button class="remove" type="button">削除</button></div>
-   <div class="stepfields">
-    <div><label>工程</label><select class="type"><option value="pour">注湯</option><option value="rest">蒸らし</option><option value="finish">抽出終了</option></select></div>
-    <div><label>今回注ぐ量 (g)</label><input class="amount" type="number" inputmode="decimal" step="0.1" placeholder="—"></div>
-    <div class="time"><label>開始からの経過 (秒)</label><input class="timeval" type="number" inputmode="numeric" step="1" placeholder="例 30"></div>
-   </div><div class="result"></div>`;
+  div.innerHTML=`<div class="stephead"><b>${i+1}. ${esc(label)}</b><button class="remove" type="button">削除</button></div>
+   <div class="stepfields"><div><label>工程</label><select class="type"><option value="pour">注湯</option><option value="rest">蒸らし</option><option value="finish">抽出終了</option></select></div>
+   <div><label>今回注ぐ量 (g)</label><input class="amount" type="number" inputmode="decimal" step="0.1" placeholder="—"></div>
+   <div class="time"><label>開始からの経過 (秒)</label><input class="timeval" type="number" inputmode="numeric" step="1" placeholder="例 90"></div></div><div class="result"></div>`;
   const type=div.querySelector(".type"),amount=div.querySelector(".amount"),time=div.querySelector(".timeval");
-  type.value=s.type;amount.value=s.amount??"";time.value=s.time??"";
-  amount.disabled=s.type!=="pour";
-  type.onchange=()=>{s.type=type.value;s.name=type.value==="pour"?"注湯":type.value==="rest"?"蒸らし":"抽出終了";if(type.value!=="pour")s.amount="";save();renderSteps();calc()};
-  amount.oninput=()=>{s.amount=amount.value;save();calc()};
-  time.oninput=()=>{s.time=time.value;save();calc()};
-  div.querySelector(".remove").onclick=()=>{data[current].steps.splice(i,1);save();renderSteps();calc()};
+  type.value=s.type;amount.value=s.amount??"";time.value=s.time??"";amount.disabled=s.type!=="pour";
+  type.onchange=()=>{s.type=type.value;s.name=type.value==="pour"?"注湯":type.value==="rest"?"蒸らし":"抽出終了";if(type.value!=="pour")s.amount="";persist();renderSteps();calc()};
+  amount.oninput=()=>{s.amount=amount.value;persist();calc()};
+  time.oninput=()=>{s.time=time.value;persist();calc()};
+  div.querySelector(".remove").onclick=()=>{currentRecipe().steps.splice(i,1);persist();renderSteps();calc()};
   host.appendChild(div);
  });
 }
 function calc(){
- const r=data[current],base=n(r.dripper)+n(r.dose);let total=0,lastTime=null;
- document.getElementById("startReading").textContent=fmt(base);
- const cards=[...document.querySelectorAll(".step")];
- data[current].steps.forEach((s,i)=>{
+ const r=currentRecipe(),base=n(r.dripper)+n(r.dose);let total=0,lastTime=null;el("startReading").textContent=fmt(base);
+ const cards=[...document.querySelectorAll("#steps .step")];
+ r.steps.forEach((s,i)=>{
   if(s.type==="pour"&&s.amount!=="")total+=n(s.amount);
-  const reading=base+total;
-  let timeText="経過時間未入力";
-  if(s.time!==""&&s.time!=null){let t=n(s.time);timeText=`経過 ${t}秒`;if(lastTime!==null)timeText+=` ／ 前工程から ${t-lastTime}秒`;lastTime=t}
+  const reading=base+total;let timeText="経過時間未入力";
+  if(s.time!==""&&s.time!=null){const t=n(s.time);timeText=`経過 ${timeFmt(t)}`;if(lastTime!==null)timeText+=` ／ 前工程から ${timeFmt(t-lastTime)}`;lastTime=t}
   let desc="";
   if(s.type==="pour")desc=`累計注湯 ${fmt(total)} ／ スケール目標 <b>${fmt(reading)}</b>`;
   else if(s.type==="rest")desc=`蒸らし・待ち時間 ／ 累計注湯 ${fmt(total)} ／ スケール目標 ${fmt(reading)}`;
   else desc=`ドリッパーを外した後の目標抽出量 <b>${fmt(n(r.beverage))}</b>`;
   if(cards[i])cards[i].querySelector(".result").innerHTML=`${desc}<br>${timeText}`;
  });
- document.getElementById("sumWater").textContent=fmt(total);
- document.getElementById("finalReading").textContent=fmt(base+total);
- document.getElementById("targetAfter").textContent=fmt(n(r.beverage));
+ el("sumWater").textContent=fmt(total);el("finalReading").textContent=fmt(base+total);el("targetAfter").textContent=fmt(n(r.beverage));
  const diff=total-n(r.water);
- document.getElementById("check").textContent=(Math.abs(diff)<0.01)?"注湯量の合計：設定した総注湯量と一致しています。":`注湯量の合計と総注湯量に ${fmt(Math.abs(diff))} の差があります。${diff>0?"注ぎすぎです。":"注湯量の入力を確認してください。"}`;
+ el("check").textContent=Math.abs(diff)<0.01?"注湯量の合計：設定した総注湯量と一致しています。":`注湯量の合計と総注湯量に ${fmt(Math.abs(diff))} の差があります。${diff>0?"注ぎすぎです。":"注湯量の入力を確認してください。"}`;
 }
-document.getElementById("addPour").onclick=()=>{data[current].steps.push({type:"pour",amount:"",time:"",name:"注湯"});save();renderSteps();calc()};
-document.getElementById("addRest").onclick=()=>{data[current].steps.push({type:"rest",amount:"",time:"",name:"蒸らし"});save();renderSteps();calc()};
-document.getElementById("reset").onclick=()=>{if(confirm("このレシピを初期値に戻しますか？")){data[current]=JSON.parse(JSON.stringify(defaults[current]));save();render()}};
+el("addPour").onclick=()=>{currentRecipe().steps.push({type:"pour",amount:"",time:"",name:"注湯"});persist();renderSteps();calc()};
+el("addRest").onclick=()=>{currentRecipe().steps.push({type:"rest",amount:"",time:"",name:"蒸らし"});persist();renderSteps();calc()};
+el("newRecipe").onclick=()=>{const name=prompt("新しい基本レシピの名前","新しいレシピ");if(!name||!name.trim())return;const r=clone(defaults.hot);r.id=uid();r.name=name.trim();state.recipes.push(r);state.currentId=r.id;persist();render()};
+el("duplicateRecipe").onclick=()=>{const r=clone(currentRecipe());r.id=uid();r.name=(r.name||"レシピ")+"（コピー）";state.recipes.push(r);state.currentId=r.id;persist();render()};
+el("deleteRecipe").onclick=()=>{if(state.recipes.length<=1){alert("基本レシピは最低1つ必要です。");return}if(!confirm("この基本レシピを削除しますか？"))return;state.recipes=state.recipes.filter(r=>r.id!==state.currentId);state.currentId=state.recipes[0].id;persist();render()};
+el("reset").onclick=()=>{if(!confirm("このレシピを初期値に戻しますか？"))return;const r=currentRecipe(),base=r.id==="ice"?defaults.ice:defaults.hot;r.dripper=base.dripper;r.dose=base.dose;r.water=base.water;r.beverage=base.beverage;r.steps=clone(base.steps);persist();render()};
+el("saveSuccess").onclick=()=>{
+ const r=clone(currentRecipe());const title=prompt("成功レシピの名前をつけてね",r.name+"｜成功");if(!title||!title.trim())return;
+ state.success.unshift({id:uid(),name:title.trim(),sourceName:r.name,savedAt:new Date().toLocaleString("ja-JP"),recipe:r});state.currentSuccessId=state.success[0].id;persist("成功レシピに保存しました ✓");alert("成功レシピに保存したよ！");renderSuccess();
+};
+function renderSuccess(){
+ const sel=el("successSelect");sel.innerHTML="";
+ state.success.forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name+"（"+s.savedAt+"）";sel.appendChild(o)});
+ if(!state.success.length){sel.disabled=true;el("successContent").innerHTML='<div class="empty">まだ成功レシピはありません。基本レシピで抽出がうまくいったら「成功レシピに保存」を押してね。</div>';el("copySuccess").disabled=true;el("deleteSuccess").disabled=true;return}
+ sel.disabled=false;const found=state.success.some(s=>s.id===state.currentSuccessId);if(!found)state.currentSuccessId=state.success[0].id;sel.value=state.currentSuccessId;el("copySuccess").disabled=false;el("deleteSuccess").disabled=false;
+ const item=state.success.find(s=>s.id===state.currentSuccessId);if(!item)return;
+ const r=item.recipe;let sum=0,last=null;
+ const rows=r.steps.map((s,i)=>{if(s.type==="pour"&&s.amount!=="")sum+=n(s.amount);let t=s.time!==""&&s.time!=null?timeFmt(s.time):"—";let interval="";if(s.time!==""&&s.time!=null){if(last!==null)interval="（前工程から "+timeFmt(n(s.time)-last)+"）";last=n(s.time)}const label=s.type==="pour"?"注湯":s.type==="rest"?"蒸らし":"抽出終了";const amt=s.type==="pour"?"｜今回 "+fmt(n(s.amount)):"";return `<div class="result"><b>${i+1}. ${label}</b>${amt}<br>経過 ${t} ${interval}</div>`}).join("");
+ el("successContent").innerHTML=`<h3 style="margin:0 0 6px">${esc(item.name)}</h3><p class="notice">保存日時：${esc(item.savedAt)} ／ 元レシピ：${esc(item.sourceName)}</p><div class="summary"><div class="metric"><small>ドリッパー重量</small><strong>${fmt(n(r.dripper))}</strong></div><div class="metric"><small>粉量</small><strong>${fmt(n(r.dose))}</strong></div><div class="metric"><small>総注湯量</small><strong>${fmt(n(r.water))}</strong></div><div class="metric"><small>目標抽出量</small><strong>${fmt(n(r.beverage))}</strong></div></div><p class="hint">注湯合計：${fmt(sum)}</p><h3 style="font-size:14px;margin:16px 0 8px">工程</h3>${rows}`;
+}
+el("successSelect").onchange=e=>{state.currentSuccessId=e.target.value;persist();renderSuccess()};
+el("deleteSuccess").onclick=()=>{if(!confirm("この成功レシピを削除しますか？"))return;state.success=state.success.filter(s=>s.id!==state.currentSuccessId);state.currentSuccessId=state.success[0]?.id||null;persist();renderSuccess()};
+el("copySuccess").onclick=()=>{const s=state.success.find(x=>x.id===state.currentSuccessId);if(!s)return;const r=clone(s.recipe);r.id=uid();r.name=s.name+"（基本レシピに複製）";state.recipes.push(r);state.currentId=r.id;persist("基本レシピに複製しました ✓");switchView("basic");render()};
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 render();
 </script>

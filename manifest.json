@@ -1,8 +1,7 @@
 {
-  "name": "Drip Recipe - Coffee Calculator",
+  "name": "Drip Recipe Calculator",
   "short_name": "Drip計算",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#f7f4ef",
   "theme_color": "#49372d",
